@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { getTotalCount } from "@/lib/supabase";
+import LiveCounter from "./components/LiveCounter";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  let count = 0;
+  let initialCount = 0;
   try {
-    count = await getTotalCount();
+    initialCount = await getTotalCount();
   } catch {
-    count = 0;
+    initialCount = 0;
   }
 
   return (
@@ -35,17 +36,8 @@ export default async function HomePage() {
           내 MBTI 유형에 맞는 IT 직무 페르소나는?
         </p>
 
-        {/* 실시간 카운팅 배너 */}
-        <div className="mb-8 rounded-2xl p-4 text-center"
-          style={{ background: "linear-gradient(135deg, rgba(99,102,241,0.2), rgba(34,211,238,0.15))", border: "1px solid rgba(99,102,241,0.3)" }}>
-          <p className="text-sm font-medium text-indigo-200">
-            👥 이미{" "}
-            <span className="text-2xl font-black text-white mx-1">
-              {count.toLocaleString()}
-            </span>
-            명의 동료들이 자신의 부캐를 확인했어요!
-          </p>
-        </div>
+        {/* 실시간 참여자 카운터 (클라이언트에서 10초 폴링) */}
+        <LiveCounter initialCount={initialCount} />
 
         {/* CTA 버튼 */}
         <Link

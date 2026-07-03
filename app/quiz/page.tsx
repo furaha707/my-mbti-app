@@ -32,7 +32,7 @@ export default function QuizPage() {
     } else {
       const mbti = calculateMBTI(newAnswers);
       try {
-        await saveResult(mbti, newAnswers.map((_, i) => i));
+        await saveResult(mbti, newAnswers);
       } catch {
         // 저장 실패 무시, 결과는 계속 보여줌
       }
